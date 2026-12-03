@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3efe4">
+  <meta name="description" content="Explore selected photographs and a short film from the Zisha exhibition.">
+  <title>Image Archive — Zisha</title>
+  <link rel="stylesheet" href="./css/styles.css?v=14">
+  <link rel="stylesheet" href="./css/site-dock.css?v=2">
+  <link rel="stylesheet" href="./css/archive.css?v=4">
+  <link rel="stylesheet" href="./css/archive-focus.css?v=3">
+  <script defer src="./js/site-dock.js?v=2"></script>
+</head>
+<body class="archive-page">
+  <nav class="site-dock" data-site-dock aria-label="Website">
+    <details class="site-dock-panel" open>
+      <summary><span>Menu</span><span class="site-dock-icon" aria-hidden="true"></span></summary>
+      <div class="site-dock-links">
+        <a href="./index.html" data-site-section="opening">Exhibition</a>
+        <a href="./index.html#stories" data-site-section="stories">Stories</a>
+        <a href="./gallery.html">Gallery</a>
+        <a href="./archive.html" aria-current="page">Archive</a>
+      </div>
+    </details>
+  </nav>
+  <header class="archive-header">
+    <a class="brand" href="./index.html" aria-label="Zisha, back to the exhibition">
+      <span class="brand-seal" lang="zh-Hant" aria-hidden="true">紫砂</span>
+      <span>Zisha</span>
+    </a>
+  </header>
+  <main class="archive-room">
+    <div id="archive-field" class="archive-field" tabindex="0" role="region" aria-labelledby="archive-title" aria-describedby="archive-guide archive-keyboard-guide">
+      <div id="archive-camera" class="archive-camera">
+        <div id="archive-plane" class="archive-plane"></div>
+      </div>
+    </div>
+    <div class="archive-heading">
+      <h1 id="archive-title">Image archive</h1>
+      <p id="archive-guide">Drag to explore. Select an image or video to open.</p>
+      <p id="archive-keyboard-guide" class="archive-sr-only">Use the arrow keys to move around the archive, or Tab to select an item.</p>
+    </div>
+    <button type="button" id="archive-reset" class="archive-reset">Reset view</button>
+    <p id="archive-status" class="archive-status" role="status" hidden></p>
+  </main>
+  <dialog id="archive-viewer" class="archive-viewer" aria-labelledby="archive-caption-title">
+    <div class="archive-focus-veil" aria-hidden="true"></div>
+    <div id="archive-detail" class="archive-detail"></div>
+    <button type="button" id="archive-close" autofocus>Close <span aria-hidden="true">×</span></button>
+    <div id="archive-caption" class="archive-focus-caption">
+      <p id="archive-caption-title"></p>
+      <p id="archive-caption-meta"></p>
+    </div>
+  </dialog>
+  <noscript><p class="archive-status">The draggable archive requires JavaScript.</p></noscript>
+  <script>
+    const archiveStatus = document.getElementById('archive-status');
+    if (location.protocol === 'file:') {
+      archiveStatus.hidden = false;
+      archiveStatus.textContent = 'Double-click “打开 Zisha 网站.command” in this folder to open the archive.';
+    } else {
+      import('./js/archive.js?v=4').catch(error => {
+        console.error('The image archive could not load.', error);
+        archiveStatus.hidden = false;
+        archiveStatus.textContent = 'The archive could not load. Refresh the page to try again.';
+      });
+    }
+  </script>
+</body>
+</html>

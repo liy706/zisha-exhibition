@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f3efe4" />
+  <meta name="description" content="An exhibition of Yixing teapots, their clay, and the craft that gives them form." />
+  <title>Zisha — From Earth to Teapot</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f3efe4'/%3E%3Ctext x='17' y='47' fill='%23924735' font-family='serif' font-size='46'%3EZ%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./css/styles.css?v=14" />
+  <link rel="stylesheet" href="./css/reading.css?v=7">
+  <link rel="stylesheet" href="./assets/fonts/caslon.css">
+  <link rel="stylesheet" href="./css/home-entry.css?v=6">
+  <link rel="stylesheet" href="./css/site-dock.css?v=2">
+  <script defer src="./js/site-dock.js?v=2"></script>
+  <link rel="preload" as="image" href="./assets/book-teapot-loader.webp">
+  <script>
+    if (location.protocol !== 'file:' && (!location.hash || location.hash === '#exhibition')) {
+      document.documentElement.classList.add('is-site-loading');
+      setTimeout(() => document.documentElement.classList.remove('is-site-loading'), 10000);
+    }
+  </script>
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body>
+  <div class="site-loader" id="site-loader" role="progressbar" aria-label="Preparing the exhibition" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <div class="site-loader-composition">
+      <div class="site-loader-art" aria-hidden="true">
+        <img src="./assets/book-teapot-loader.webp" width="744" height="400" alt="">
+        <img src="./assets/book-teapot-loader.webp" width="744" height="400" alt="">
+      </div>
+      <span id="site-loader-percent" aria-hidden="true">0%</span>
+    </div>
+  </div>
+  <a class="skip-link" href="#after">Skip the animation</a>
+  <nav class="site-dock" data-site-dock aria-label="Website">
+    <details class="site-dock-panel" open>
+      <summary><span>Menu</span><span class="site-dock-icon" aria-hidden="true"></span></summary>
+      <div class="site-dock-links">
+        <a href="#exhibition" data-site-section="opening" aria-current="page">Exhibition</a>
+        <a href="#stories" data-site-section="stories">Stories</a>
+        <a href="./gallery.html">Gallery</a>
+        <a href="./archive.html">Archive</a>
+      </div>
+    </details>
+  </nav>
+  <main>
+    <section class="exhibition-hero" id="exhibition" aria-labelledby="hero-title">
+      <header class="topbar">
+        <a class="brand" href="#exhibition" aria-label="Zisha, back to the exhibition"><span class="brand-seal" lang="zh-Hant" aria-hidden="true">紫砂</span></a>
+      </header>
+      <div class="exhibition-hero-grid">
+        <div class="exhibition-hero-copy">
+          <h1 id="hero-title">Zisha</h1>
+          <p>Yixing teapots, from clay to form.</p>
+        </div>
+        <figure class="exhibition-hero-figure">
+          <div class="exhibition-hero-model" id="hero-model">
+            <img class="exhibition-hero-poster" src="./assets/xishi-poster.png" width="1200" height="1000" alt="A finished reddish-brown Xi Shi teapot" fetchpriority="high">
+            <span id="hero-model-guide" hidden>Drag or use the left and right arrow keys to turn.</span>
+          </div>
+        </figure>
+      </div>
+    </section>
+    <section class="opening exhibition-process" id="opening" aria-label="From Earth to Teapot: an interactive material study">
+      <span id="firing" class="process-anchor" aria-hidden="true"></span>
+      <div class="model-area">
+        <canvas id="view" aria-hidden="true"></canvas>
+        <p class="load-status" id="load-status" role="status">Preparing the material study…</p>
+      </div>
+      <div class="copy" id="copy">
+        <div class="chapter-line"><span class="seal" id="seal" lang="zh-Hant" aria-hidden="true">礦</span></div>
+        <h2 id="title">The ore.</h2>
+        <p class="body" id="body">Before a vessel, a material. A fragment of the earth, carrying the colour and texture that will give the finished pot its character.</p>
+      </div>
+      <div class="inspect-tools" id="inspect-tools" hidden><button type="button" id="rotate-left" aria-label="Rotate vessel left">←</button><button type="button" id="rotate-right" aria-label="Rotate vessel right">→</button><span>Drag to look around</span><button type="button" id="zoom-out" aria-label="Zoom out">−</button><button type="button" id="zoom-in" aria-label="Zoom in">+</button></div>
+      <p class="hint" id="hint"><span aria-hidden="true">↓</span> Scroll to follow the transformation</p>
+
+    </section>
+    <section class="after" id="after" tabindex="-1">
+      <div class="after-heading"><p class="eyebrow">THE EXHIBITION</p><span class="after-seal" lang="zh-Hant" aria-hidden="true">觀</span></div>
+      <h2>A small vessel.<br>A world within.</h2>
+      <div class="exhibition-intro">
+        <div class="exhibition-languages">
+          <div>
+            <p class="lead">A teapot holds more than tea. Its material, proportions and surface carry the decisions of its maker. This book begins in Yixing, exploring the connections between clay, craft and the culture of tea.</p>
+            <p class="lead">Follow the clay from a piece of ore to a slab that can be shaped by hand. The spout directs the pour, the handle makes room for the fingers, and the lid fits the mouth of the pot. The stories look at how these parts are made, how firing changes the colour, and what inscriptions add to the surface. In the Gallery, turn a vessel slowly to see the fine grain of the clay, then compare the sloping sides of Shi&nbsp;Piao with the rounded shoulder of Xi&nbsp;Shi.</p>
+          </div>
+          <div class="exhibition-intro-zh" lang="zh-Hant">
+            <p>茶壺裝的不只是茶。泥料、比例與表面都記錄著製作者的選擇。本書從宜興出發，探尋泥土、手藝與茶文化的聯繫。</p>
+            <p>從原礦到可以用手塑形的泥片，順著泥料的變化看壺如何成形。壺嘴引導水流，壺把留出手指握持的空間，壺蓋貼合壺口。接下來的文章會講這些部件是怎樣做出來的、燒製怎樣改變泥色，以及刻字怎樣豐富壺面。到了展廳，可以慢慢轉動壺身，看看泥料的細小顆粒，再比較石瓢斜收的壺身與西施圓潤的壺肩。</p>
+          </div>
+        </div>
+        <div class="exhibition-actions">
+          <a href="#stories">Read the stories</a>
+          <a href="./gallery.html">Explore the gallery</a>
+        </div>
+      </div>
+      <section class="exhibition-contents" id="stories" aria-labelledby="exhibition-stories">
+        <div class="book-toc-heading">
+          <h2 id="exhibition-stories">Stories</h2>
+          <span lang="zh-Hant">目錄</span>
+        </div>
+        <ol class="book-toc" role="list">
+          <li>
+            <a class="book-toc-entry" href="./stories/place-and-clay.html">
+              <span class="book-toc-seal" lang="zh-Hant" aria-hidden="true">源</span>
+              <span class="book-toc-titles">
+                <span class="book-toc-en">The Place and The Clay</span>
+                <span class="book-toc-zh" lang="zh-Hant">一方水土</span>
+              </span>
+              <span class="book-toc-kind">Short story</span>
+            </a>
+          </li>
+          <li>
+            <a class="book-toc-entry" href="./stories/from-earth-to-teapot.html">
+              <span class="book-toc-seal" lang="zh-Hant" aria-hidden="true">作</span>
+              <span class="book-toc-titles">
+                <span class="book-toc-en">From earth to teapot</span>
+                <span class="book-toc-zh" lang="zh-Hant">從泥土到茶壺</span>
+              </span>
+              <span class="book-toc-kind">Feature</span>
+            </a>
+          </li>
+          <li>
+            <a class="book-toc-entry" href="./stories/colors-of-clay.html">
+              <span class="book-toc-seal" lang="zh-Hant" aria-hidden="true">色</span>
+              <span class="book-toc-titles">
+                <span class="book-toc-en">Colors of Clay</span>
+                <span class="book-toc-zh" lang="zh-Hant">泥土的色彩</span>
+              </span>
+              <span class="book-toc-kind">Short story</span>
+            </a>
+          </li>
+          <li>
+            <a class="book-toc-entry" href="./stories/language-of-form.html">
+              <span class="book-toc-seal" lang="zh-Hant" aria-hidden="true">形</span>
+              <span class="book-toc-titles">
+                <span class="book-toc-en">The language of form</span>
+                <span class="book-toc-zh" lang="zh-Hant">器形的語言</span>
+              </span>
+              <span class="book-toc-kind">Feature</span>
+            </a>
+          </li>
+          <li>
+            <a class="book-toc-entry" href="./stories/words-on-clay.html">
+              <span class="book-toc-seal" lang="zh-Hant" aria-hidden="true">文</span>
+              <span class="book-toc-titles">
+                <span class="book-toc-en">Words on Clay</span>
+                <span class="book-toc-zh" lang="zh-Hant">壺上的文字</span>
+              </span>
+              <span class="book-toc-kind">Short story</span>
+            </a>
+          </li>
+          <li>
+            <a class="book-toc-entry" href="#looking-again">
+              <span class="book-toc-seal" lang="zh-Hant" aria-hidden="true">觀</span>
+              <span class="book-toc-titles">
+                <span class="book-toc-en">Looking again</span>
+                <span class="book-toc-zh" lang="zh-Hant">觀器</span>
+              </span>
+              <span class="book-toc-kind">Closing notes</span>
+            </a>
+          </li>
+        </ol>
+      </section>
+      <section class="exhibition-closing" aria-labelledby="looking-again">
+        <h2 id="looking-again">Looking again</h2>
+        <p>Begin with the whole vessel, then move closer. Follow the rim, lid, spout and handle. Notice how each part meets the body, and how the surface reveals its texture. Inscriptions offer another layer of detail. Looking again allows us to connect all these observations within one complete object.</p>
+        <details class="reading-translation">
+          <summary lang="zh-CN">阅读中文原文</summary>
+          <p lang="zh-CN">从整体的轮廓开始，再把目光移向壶口、壶盖、壶嘴与壶把。留意各个部件如何衔接，再看表面的颗粒、刻字和细微起伏。形态与材料并不分离；重新观看，便能看清这些细节怎样融入一件完整的器物</p>
+        </details>
+        <button class="text-link" id="view-vessel" type="button">View the finished vessel</button>
+      </section>
+      <footer class="colophon"><p><span class="footer-title">Zisha</span><br>A publication and exhibition study by Yunuo Li.<br>153 × 216 mm · 48 pages<br>Japanese four-hole stab binding.</p><p>The vessel in this study is an interpretation of the Xi Shi form.<br>The printed publication uses Fangzheng Xiaozhuan for its seal-script lettering.<br>English typography uses Source Sans 3 and Libre Caslon Text.</p></footer>
+      <details class="exhibition-sources">
+        <summary>Research Sources</summary>
+        <ol>
+          <li>Gao, Xuyang, Anke Hein, and Patrick Quinn. 2023. “Tea for Two: The Dual Modes of Contemporary Zisha Teaware Production and their Implications for Archaeological Research.” Ethnoarchaeology 15(2): 87–109. DOI: 10.1080/19442890.2023.2268373.</li>
+          <li>Ströber, Eva. 2014. “The Chinese Taste for Tea: Yixing Teapots in the Collection of the Princessehof Museum, Leeuwarden.” Aziatische Kunst 44(2): 13–23. DOI: 10.1163/2543-1749-90000375.</li>
+          <li>Lin, Yu, et al. 2021. “The Compositions and Pore Structures of Benshanzhu Zisha Ceramics.” Journal of Ceramic Science and Technology 12(2): 107–114. DOI: 10.4416/JCST2021-00004.</li>
+          <li>Zhu, Jian, Brandi L. MacDonald, Tao Hang, Zewei Zhu, and Michael D. Glascock. 2019. “Compositional Characterization of Zisha Clay from the Yixing Area (Jiangsu, China) by Neutron Activation Analysis.” Microchemical Journal 147: 1117–1122. DOI: 10.1016/j.microc.2019.04.031.</li>
+          <li>Hong Kong Museum of Art / Flagstaff House Museum of Tea Ware. n.d. “K.S. Lo Collection of Tea Ware and Seals.” Museum Collections. Accessed 9 November 2026. https://hk.art.museum/en/web/ma/tea-ware-collection.html</li>
+        </ol>
+      </details>
+    </section>
+  </main>
+  <noscript><p class="noscript">JavaScript is needed for the interactive material study. The exhibition notes remain available below.</p></noscript>
+  <script src="./vendor/gsap.min.js"></script>
+  <script src="./vendor/ScrollTrigger.min.js"></script>
+  <script>
+    if (location.protocol === 'file:') {
+      const status = document.getElementById('load-status');
+      status.textContent = 'To see the 3D models, double-click “打开 Zisha 网站.command” in this folder.';
+      status.style.whiteSpace = 'normal';
+      status.style.width = 'min(20rem, 76vw)';
+      status.style.textAlign = 'center';
+    } else {
+      import('./js/home-entry.js?v=6');
+    }
+  </script>
+</body>
+</html>

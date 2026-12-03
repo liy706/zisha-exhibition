@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#211914">
+  <meta name="description" content="Choose a Yixing teapot, brew loose-leaf tea, and compare the pour in Zisha’s interactive tea room.">
+  <title>The Tea Room — Zisha</title>
+  <link rel="stylesheet" href="./css/styles.css?v=14">
+  <link rel="stylesheet" href="./assets/fonts/caslon.css">
+  <link rel="stylesheet" href="./css/site-dock.css?v=2">
+  <link rel="stylesheet" href="./css/tea-room.css?v=3">
+  <script defer src="./js/site-dock.js?v=2"></script>
+  <script type="importmap">
+    {"imports": {
+      "three": "./vendor/three-r187/build/three.module.js",
+      "./vendor/GLTFLoader.js": "./vendor/three-r187/examples/jsm/loaders/GLTFLoader.js",
+      "./vendor/RoomEnvironment.js": "./vendor/three-r187/examples/jsm/environments/RoomEnvironment.js",
+      "./vendor/BufferGeometryUtils.js": "./vendor/three-r187/examples/jsm/utils/BufferGeometryUtils.js"
+    }}
+  </script>
+</head>
+<body class="tea-page">
+  <a class="tea-skip" href="#tea-controls">Skip to tea room controls</a>
+  <nav class="site-dock" data-site-dock aria-label="Website">
+    <details class="site-dock-panel" open>
+      <summary><span>Menu</span><span class="site-dock-icon" aria-hidden="true"></span></summary>
+      <div class="site-dock-links">
+        <a href="./index.html" data-site-section="opening">Exhibition</a>
+        <a href="./index.html#stories" data-site-section="stories">Stories</a>
+        <a href="./gallery.html" aria-current="location">Gallery</a>
+        <a href="./archive.html">Archive</a>
+      </div>
+    </details>
+  </nav>
+  <header class="tea-header">
+    <a class="brand" href="./index.html" aria-label="Zisha, back to the exhibition">
+      <span class="brand-seal" lang="zh-Hant" aria-hidden="true">紫砂</span>
+      <span>Zisha</span>
+    </a>
+  </header>
+  <main class="tea-room" id="tea-room" data-view="room">
+    <section class="tea-stage" aria-labelledby="tea-title">
+      <header class="tea-title">
+        <p lang="zh-Hant">茶室</p>
+        <h1 id="tea-title">The Tea Room</h1>
+      </header>
+      <div class="tea-scene">
+        <canvas id="tea-view" tabindex="0" aria-label="Interactive 3D tea room" aria-describedby="tea-scene-guide"></canvas>
+        <p id="tea-scene-guide" class="tea-sr-only">Drag or use the arrow keys to look around. Select a teapot in the room or in the controls below.</p>
+        <p id="tea-loading" class="tea-loading" role="status">Preparing the tea room…</p>
+        <div class="tea-objects" id="tea-objects" aria-label="Teapots on the display shelf"></div>
+        <button class="tea-focus-marker" id="tea-focus-marker" type="button" hidden></button>
+      </div>
+    </section>
+    <section class="tea-controls" id="tea-controls" aria-label="Tea room controls">
+      <nav class="tea-views" aria-label="Tea room views">
+        <button type="button" data-tea-view="room" aria-pressed="true" disabled>Room</button>
+        <span aria-hidden="true">→</span>
+        <button type="button" data-tea-view="shelf" aria-label="Display shelf" aria-pressed="false" disabled>Shelf</button>
+        <span aria-hidden="true">→</span>
+        <button type="button" data-tea-view="table" aria-pressed="false" disabled>Tea table</button>
+      </nav>
+      <div class="tea-chooser">
+        <label class="tea-sr-only" for="tea-pot-picker">Choose a teapot</label>
+        <div class="tea-pick">
+          <select id="tea-pot-picker" aria-describedby="tea-instruction" disabled>
+            <option value="" selected disabled>Choose a teapot</option>
+            <option value="shi-piao">Shi Piao · 石瓢</option>
+            <option value="xi-shi">Xi Shi · 西施</option>
+            <option value="fang-gu">Fang Gu · 仿古</option>
+            <option value="shui-ping">Shui Ping · 水平</option>
+            <option value="duo-qiu">Duo Qiu · 掇球</option>
+            <option value="seng-mao">Seng Mao · 僧帽</option>
+            <option value="chuan-lu">Chuan Lu · 傳爐</option>
+            <option value="zhu-duan">Zhu Duan · 竹段</option>
+          </select>
+        </div>
+        <a class="tea-quiet" id="tea-inspect-vessel" href="./gallery.html#collection" hidden>Vessel details <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="tea-brewing">
+        <p id="tea-instruction" class="tea-sr-only">Select a vessel from the display shelf and bring it to the tea table.</p>
+        <div class="tea-actions" id="tea-actions" hidden>
+          <ol class="tea-sr-only" id="tea-steps" aria-label="Brewing steps">
+            <li data-action="leaves">Leaves</li>
+            <li data-action="water">Water</li>
+            <li data-action="steep">Steep</li>
+            <li data-action="pour">Decant</li>
+            <li data-action="serve">Serve</li>
+          </ol>
+          <button type="button" id="tea-step-button" class="tea-primary" aria-describedby="tea-instruction">Add loose tea <span aria-hidden="true">→</span></button>
+          <button type="button" id="tea-reset" class="tea-quiet">Start over</button>
+        </div>
+      </div>
+      <p id="tea-vessel-note" class="tea-sr-only" hidden></p>
+      <p class="tea-sr-only" id="tea-announcement" role="status" aria-live="polite"></p>
+    </section>
+    <noscript><p class="tea-noscript">The 3D tea room needs JavaScript. <a href="./gallery.html#collection">Browse the teapot collection</a>.</p></noscript>
+  </main>
+  <script>
+    if (location.protocol === 'file:') {
+      const loading = document.getElementById('tea-loading');
+      loading.textContent = 'Open “打开 Zisha 网站.command” in this folder to enter the 3D tea room.';
+    } else {
+      import('./js/tea-room.js?v=3').catch(error => {
+        console.error(error);
+        document.getElementById('tea-loading').textContent = 'The 3D tea room could not load. Visit the Gallery to browse the vessels.';
+      });
+    }
+  </script>
+</body>
+</html>

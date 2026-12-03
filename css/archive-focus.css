@@ -1,0 +1,121 @@
+.archive-camera {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 0;
+}
+.archive-camera .is-archive-source { opacity: 0; pointer-events: none; transition: none; }
+
+.archive-heading,
+.archive-reset,
+.archive-header,
+.archive-page .site-dock {
+  transition: opacity .35s ease;
+}
+
+.has-archive-focus :is(.archive-heading, .archive-reset, .site-dock) {
+  opacity: 0;
+}
+
+.archive-viewer {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  color: var(--archive-ink);
+  background: transparent;
+  overflow: hidden;
+  cursor: zoom-out;
+}
+
+.archive-viewer::backdrop { background: transparent; }
+
+.archive-focus-veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 55% 42%, #f3efe4ae 15%, #f3efe4ed 76%, #f3efe4fa);
+  opacity: 0;
+  transition: opacity .55s ease;
+}
+
+.archive-detail {
+  position: absolute;
+  transform-origin: 0 0;
+}
+
+.archive-detail :is(img, video) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-select: none;
+  filter: var(--archive-thumbnail-filter);
+  transition: filter .68s ease;
+}
+
+.archive-viewer.is-focused .archive-detail :is(img, video) { filter: none; }
+.archive-detail img { pointer-events: none; }
+.archive-detail video { cursor: auto; }
+
+.archive-viewer #archive-close,
+.archive-focus-caption {
+  position: absolute;
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+
+.archive-viewer.is-focused :is(.archive-focus-veil, #archive-close, .archive-focus-caption) {
+  opacity: 1;
+}
+
+.archive-viewer.is-focused .archive-focus-caption { transition-delay: .29s; }
+
+.archive-viewer #archive-close {
+  top: max(1rem, calc(env(safe-area-inset-top) + .25rem));
+  right: clamp(1.25rem, 3.5vw, 4rem);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  min-height: 44px;
+  padding: 0 .5rem 0 .75rem;
+  color: var(--archive-ink);
+  background: var(--archive-control);
+  border: 0;
+  border-radius: 0;
+}
+
+.archive-viewer #archive-close span { font-size: 1.45rem; line-height: 1; }
+.archive-viewer #archive-close:hover { text-decoration: underline; text-underline-offset: .3em; }
+.archive-viewer #archive-close:focus-visible { opacity: 1; }
+
+.archive-focus-caption {
+  left: clamp(1.25rem, 3.5vw, 4rem);
+  bottom: max(clamp(1.35rem, 4.8vh, 3.5rem), calc(env(safe-area-inset-bottom) + .75rem));
+  max-width: min(40rem, calc(100vw - 2.5rem));
+  pointer-events: none;
+  text-shadow: 0 1px .6rem var(--archive-paper);
+}
+
+.archive-focus-caption p { margin: 0; }
+#archive-caption-title { color: var(--archive-ink); font-size: clamp(1rem, 1.65vw, 1.4rem); line-height: 1.24; }
+#archive-caption-meta { margin-top: .3rem; color: var(--archive-muted); font-size: .85rem; line-height: 1.4; }
+
+@media (prefers-reduced-motion: reduce) {
+  .archive-heading,
+  .archive-reset,
+  .archive-header,
+  .archive-page .site-dock,
+  .archive-focus-veil,
+  .archive-detail :is(img, video),
+  .archive-viewer.is-focused .archive-focus-caption,
+  .archive-focus-caption,
+  .archive-viewer #archive-close { transition: none; }
+}

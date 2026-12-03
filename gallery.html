@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#261c1c">
+  <meta name="description" content="Explore eight classic Yixing teapot forms in the Zisha exhibition gallery.">
+  <title>Vessel Gallery — Zisha</title>
+  <link rel="stylesheet" href="./css/styles.css?v=14">
+  <link rel="stylesheet" href="./css/gallery.css?v=18">
+  <link rel="stylesheet" href="./css/site-dock.css?v=2">
+  <script defer src="./js/site-dock.js?v=2"></script>
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body class="gallery-page">
+  <a class="skip-link" href="#collection">Skip to the collection list</a>
+  <nav class="site-dock" data-site-dock aria-label="Website">
+    <details class="site-dock-panel" open>
+      <summary><span>Menu</span><span class="site-dock-icon" aria-hidden="true"></span></summary>
+      <div class="site-dock-links">
+        <a href="./index.html" data-site-section="opening">Exhibition</a>
+        <a href="./index.html#stories" data-site-section="stories">Stories</a>
+        <a href="./gallery.html" aria-current="page">Gallery</a>
+        <a href="./archive.html">Archive</a>
+      </div>
+    </details>
+  </nav>
+  <main>
+    <section class="gallery-walk" aria-labelledby="gallery-heading">
+      <div class="gallery-stops" aria-hidden="true">
+        <span id="shi-piao"></span>
+        <span id="xi-shi"></span>
+        <span id="fang-gu"></span>
+        <span id="shui-ping"></span>
+        <span id="duo-qiu"></span>
+        <span id="seng-mao"></span>
+        <span id="chuan-lu"></span>
+        <span id="zhu-duan"></span>
+      </div>
+      <div class="gallery-stage">
+        <header class="gallery-header">
+          <a class="brand" href="./" aria-label="Zisha, back to the exhibition">
+            <span class="brand-seal" lang="zh-Hant" aria-hidden="true">紫砂</span>
+            <span>Zisha</span>
+          </a>
+        </header>
+        <div class="gallery-heading">
+          <h1 id="gallery-heading">Vessel Gallery</h1>
+          <div class="gallery-heading-actions">
+            <a class="gallery-shelf-link" href="./shelf.html">Enter the tea room <span aria-hidden="true">→</span></a>
+            <a class="collection-link" href="#collection">Collection list</a>
+          </div>
+        </div>
+        <div class="gallery-display" tabindex="0" role="region" aria-label="Vessel viewer" aria-describedby="gallery-keyboard">
+          <canvas id="gallery-view" aria-hidden="true"></canvas>
+          <p id="gallery-status" class="gallery-status" role="status">Preparing the gallery…</p>
+          <p id="gallery-keyboard" class="gallery-visually-hidden">Use the left and right arrow keys to browse the vessels. Press Enter for details.</p>
+        </div>
+        <div class="gallery-label" aria-live="polite" aria-atomic="true">
+          <span id="form-seal" class="form-seal" lang="zh-Hant" aria-hidden="true">石瓢</span>
+          <h2 id="form-name" tabindex="-1">
+            <button id="open-vessel-detail" type="button" aria-haspopup="dialog" aria-controls="vessel-detail">
+              <span id="form-name-text">Shi Piao</span>
+              <span class="vessel-detail-cue">View details</span>
+            </button>
+          </h2>
+          <p id="form-note">A broad base and sloping sides, with a bridge on the lid and three small feet below.</p>
+        </div>
+        <div class="gallery-foot">
+          <p id="form-position" aria-hidden="true">01 / 08</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery-index" id="collection" aria-labelledby="collection-title" tabindex="-1">
+      <h2 id="collection-title">The eight forms</h2>
+      <p>Compare how each form balances the body, lid, spout and handle.</p>
+      <ol class="gallery-list">
+        <li><span lang="zh-Hant" aria-hidden="true">石瓢</span><h3><a data-vessel="0" href="#shi-piao">Shi Piao</a></h3><p>A broad base and sloping sides, with a bridge on the lid and three small feet below.</p></li>
+        <li><span lang="zh-Hant" aria-hidden="true">西施</span><h3><a data-vessel="1" href="#xi-shi">Xi Shi</a></h3><p>A short spout and loop handle frame a full, rounded body. The lid continues the curve of the shoulder.</p></li>
+        <li><span lang="zh-Hant" aria-hidden="true">仿古</span><h3><a data-vessel="2" href="#fang-gu">Fang Gu</a></h3><p>The lid draws a horizontal line above a wide shoulder that curves inward towards the foot.</p></li>
+        <li><span lang="zh-Hant" aria-hidden="true">水平</span><h3><a data-vessel="3" href="#shui-ping">Shui Ping</a></h3><p>A low neck and a straight, rising spout sit over a rounded belly. Follow the line where the lid meets the mouth.</p></li>
+        <li><span lang="zh-Hant" aria-hidden="true">掇球</span><h3><a data-vessel="4" href="#duo-qiu">Duo Qiu</a></h3><p>Three rounded volumes are stacked from largest to smallest. A raised collar makes the change in scale easier to see.</p></li>
+        <li><span lang="zh-Hant" aria-hidden="true">僧帽</span><h3><a data-vessel="5" href="#seng-mao">Seng Mao</a></h3><p>The raised points around the mouth suggest a monk’s cap. They cast small shadows across the faceted shoulder.</p></li>
+        <li><span lang="zh-Hant" aria-hidden="true">傳爐</span><h3><a data-vessel="6" href="#chuan-lu">Chuan Lu</a></h3><p>Four low feet support a rounded square body. The lid follows the same softened corners.</p></li>
+        <li><span lang="zh-Hant" aria-hidden="true">竹段</span><h3><a data-vessel="7" href="#zhu-duan">Zhu Duan</a></h3><p>A single bamboo segment shapes the body. Raised nodes continue along the branch-like spout and handle.</p></li>
+      </ol>
+      <footer class="gallery-colophon">
+        <p>Based on the classic forms chapter of <cite>Zisha</cite> by Yunuo Li. The models are studies of each form. Photographs from <a href="https://mudandleaves.com/">MudandLeaves</a> informed the book’s profiles, with further form references from <a href="https://www.yxhuabo.com/">Yixing Huabo</a> and the <a href="https://www.dpm.org.cn/collection/ceramic/227592.html">Palace Museum</a>.</p>
+        <a href="./">Return to the exhibition</a>
+      </footer>
+    </section>
+  </main>
+  <dialog class="vessel-detail" id="vessel-detail" aria-labelledby="detail-name">
+    <header class="vessel-detail-bar">
+      <span>Vessel Gallery</span>
+      <div class="vessel-detail-actions">
+        <button type="button" id="close-vessel-detail" autofocus>Close</button>
+        <div class="vessel-dock-slot" data-vessel-dock-slot></div>
+      </div>
+    </header>
+    <div class="vessel-detail-grid">
+      <figure class="vessel-detail-figure">
+        <div id="detail-model" class="vessel-detail-model" tabindex="0" role="group" aria-label="Interactive vessel" aria-describedby="detail-rotation-instructions">
+          <p id="detail-model-status" class="gallery-status" role="status" hidden></p>
+          <div id="detail-hotspot" hidden>
+            <span id="detail-hotspot-dot" aria-hidden="true"></span>
+            <span id="detail-hotspot-line" aria-hidden="true"></span>
+            <div id="detail-hotspot-card">
+              <button id="detail-hotspot-toggle" type="button" aria-expanded="false" aria-controls="detail-hotspot-note"></button>
+              <p id="detail-hotspot-note" hidden></p>
+            </div>
+          </div>
+        </div>
+        <figcaption id="detail-model-instructions">
+          <span id="detail-rotation-instructions" class="gallery-visually-hidden">Drag or use the arrow keys to rotate</span>
+          <button type="button" id="detail-rotation" hidden>Pause rotation</button>
+        </figcaption>
+      </figure>
+      <article class="vessel-detail-text">
+        <section class="vessel-detail-step" aria-labelledby="detail-name">
+          <span id="detail-seal" lang="zh-Hant" class="form-seal" aria-hidden="true"></span>
+          <h2 id="detail-name"></h2>
+          <p id="detail-context"></p>
+          <p class="vessel-detail-scroll-cue">Scroll to explore</p>
+        </section>
+        <section class="vessel-detail-step" aria-labelledby="detail-form-title">
+          <h3 id="detail-form-title">Form and construction</h3>
+          <p id="detail-form"></p>
+        </section>
+        <section class="vessel-detail-step" aria-labelledby="detail-look-title">
+          <h3 id="detail-look-title">Look closely</h3>
+          <p id="detail-look"></p>
+        </section>
+      </article>
+    </div>
+  </dialog>
+  <noscript><p class="gallery-noscript">Interactive models require JavaScript. You can still browse the collection list.</p></noscript>
+  <script>
+    if (location.protocol === 'file:') {
+      document.getElementById('gallery-status').textContent = 'To see the 3D models, double-click “打开 Zisha 网站.command” in this folder.';
+    } else {
+      import('./js/gallery.js?v=21');
+    }
+  </script>
+</body>
+</html>
