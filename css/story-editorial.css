@@ -46,6 +46,11 @@
   aspect-ratio: 1.23;
 }
 
+.story-lead-image--cutout img {
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+
 .story-lead-image--lower-focus img { object-position: center 57%; }
 
 .story-lead-image figcaption {
